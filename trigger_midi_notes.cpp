@@ -36,7 +36,7 @@ static const char* destStrings[] = {
 // Build the full parameter array for max channels
 // Total params = kMaxChannels * kNumChParams
 static const _NT_parameter channelParamTemplate[] = {
-	{ .name = "Input", .min = 0, .max = 28, .def = 0, .unit = kNT_unitAudioInput, .scaling = 0, .enumStrings = NULL },
+	NT_PARAMETER_AUDIO_INPUT( "Input", 0, 0 )
 	{ .name = "MIDI Ch", .min = 1, .max = 16, .def = 1, .unit = kNT_unitNone, .scaling = 0, .enumStrings = NULL },
 	{ .name = "MIDI Dest", .min = 0, .max = 3, .def = 0, .unit = kNT_unitEnum, .scaling = 0, .enumStrings = destStrings },
 	{ .name = "Note", .min = 0, .max = 127, .def = 60, .unit = kNT_unitMIDINote, .scaling = 0, .enumStrings = NULL },
@@ -163,8 +163,8 @@ static void step(_NT_algorithm* self, float* busFrames, int numFramesBy4) {
 		int paramBase = ch * kNumChParams;
 		int inputBus = pThis->v[paramBase + kChParamInput];
 
-		// Skip if no input assigned (bus 0)
-		if (inputBus == 0)
+		// Skip if no input assigned (bus 0) or out of range
+		if (inputBus < 1 || inputBus > kNT_lastBus)
 			continue;
 
 		const float* in = busFrames + (inputBus - 1) * numFrames;

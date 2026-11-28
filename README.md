@@ -27,7 +27,7 @@ their audio or CV signals.
 5. Choose the **Channels** specification when adding the algorithm: **1–8**
    trigger lanes, default **1**.
 
-Release **v0.2.0** requires **disting NT firmware 1.15.0 or newer**: it uses
+Release **v0.3.0** requires **disting NT firmware 1.15.0 or newer**: it uses
 plug-in API v13, introduced in firmware 1.15.0. See the official
 [firmware updates and manuals](https://www.expert-sleepers.co.uk/distingNTfirmwareupdates.html).
 
@@ -54,7 +54,7 @@ With more than one lane, parameter names also receive a lane-number prefix.
 
 | Control | Range / choices | Default | Function |
 | --- | --- | --- | --- |
-| **Input** | `None` (0), buses **1–28** | Lane number: Ch 1 → bus 1, Ch 2 → bus 2, etc. | Bus containing this lane's trigger or gate. `None` disables input processing for that lane. |
+| **Input** | `None` (0), buses **1–64** | Lane number: Ch 1 → bus 1, Ch 2 → bus 2, etc. | Bus containing this lane's trigger or gate. `None` disables input processing for that lane. |
 | **MIDI Ch** | **1–16** | **1** | MIDI channel for outgoing note messages. |
 | **MIDI Dest** | **Breakout**, **USB**, **Select Bus**, **Internal** | **Breakout** | Destination for this lane's messages. |
 | **Note** | MIDI note number **0–127** | **60** | Note sent on each gate. Use the note number to match the receiver; octave-name conventions vary between instruments. |
@@ -62,10 +62,10 @@ With more than one lane, parameter names also receive a lane-number prefix.
 Every lane initially uses MIDI channel **1**, destination **Breakout** and note
 **60**. Set each lane's note and routing for your patch.
 
-The current plug-in exposes buses **1–28** even on firmware with more buses.
-These are the 12 physical input buses, eight output buses, and first eight aux
-buses. To trigger it from another NT algorithm, route that algorithm's gate to
-an available bus in this range and select that bus as **Input**.
+The plug-in exposes all **64** NT buses: the 12 physical input buses, eight
+output buses, and all 44 aux buses. To trigger it from another NT algorithm,
+route that algorithm's gate to any available bus and select that bus as
+**Input**.
 
 ### MIDI destinations
 
